@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Практические Задания</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            transition: background 0.5s ease;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+
+        /* Блоки заданий */
+        .task-block {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            border: 2px solid #e0e0e0;
+            transition: all 0.3s ease;
+        }
+
+        .task-block:hover {
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3);
+            border-color: #667eea;
+            transform: translateY(-3px);
+        }
+
+        .task-title {
+            font-size: 24px;
+            color: #667eea;
+            margin-bottom: 20px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .task-description {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+
+        .result-box {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: bold;
+            display: none;
+            border: 2px solid;
+        }
+
+        .result-box.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .success {
+            background: #d4edda;
+            color: #155724;
+            border-color: #c3e6cb;
+        }
+
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            border-color: #f5c6cb;
+        }
+
+        .info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border-color: #bee5eb;
+        }
+
+
+	 /* Резюме */
+        .resume {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            border: 3px solid #667eea;
+        }
+
+        .photo {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid #667eea;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            margin-bottom: 20px;
+            transition: transform 0.3s ease;
+        }
+
+        .photo:hover {
+            transform: scale(1.05) rotate(3deg);
+        }
+
+        .name {
+            font-size: 32px;
+            color: #333;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .surname {
+            font-size: 36px;
+            color: #667eea;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            transition: color 0.3s ease;
+        }
+
+        .surname:hover {
+            color: #764ba2;
+        }
+
+        .change-surname-section {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border: 2px dashed #667eea;
+        }
+
+        .input-field {
+            padding: 12px 20px;
+            font-size: 16px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            margin: 10px;
+            outline: none;
+            transition: all 0.3s ease;
+            width: 250px;
+        }
+
+        .input-field:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 10px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn {
+            padding: 12px 30px;
+            font-size: 16px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin: 5px;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+            color: white;
+            box-shadow: 0 4px 15px rgba(245, 87, 108, 0.4);
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(245, 87, 108, 0.6);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Блок 1: Наибольшее из двух чисел -->
+    <div class="task-block">
+        <h2 class="task-title">Задание 1: Наибольшее число</h2>
+        <p class="task-description">Введите два числа</p>
+        
+        <input type="number" class="input-field" id="num1" placeholder="Первое число">
+        <input type="number" class="input-field" id="num2" placeholder="Второе число">
+        <br>
+        <button class="btn btn-primary" onclick="findMax()">Найти наибольшее</button>
+        
+        <div id="result1" class="result-box"></div>
+    </div>
+
+    <!-- Блок 2: Переменные admin и name -->
+    <div class="task-block">
+        <h2 class="task-title">Задание 2: Переменные admin и name</h2>
+        <p class="task-description">Введите ваше имя</p>
+        
+        <input type="text" class="input-field" id="nameInput" placeholder="Введите ваше имя">
+        <br>
+        <button class="btn btn-primary" onclick="copyToAdmin()">Вывести admin</button>
+        
+        <div id="result2" class="result-box"></div>
+    </div>
+
+    <!-- Блок 3: Возраст с подтверждением -->
+    <div class="task-block">
+        <h2 class="task-title">Задание 3: Ввод возраста</h2>
+        <p class="task-description">Введите ваш возраст</p>
+        
+        <button class="btn btn-primary" onclick="askAge()">Ввести возраст</button>
+        
+        <div id="result3" class="result-box"></div>
+    </div>
+
+ <!-- Блок 4: Резюме -->
+    <div class="resume">
+        <img src="https://cdn1.ozonusercontent.com/s3/fs-my-account-avatar/c200/RuTrkVACQzyH-zPkxl4lEg.jpg" alt="Фото" class="photo" id="userPhoto">
+        <h1 class="name" id="userName">Игорь</h1>
+        <h2 class="surname" id="userSurname">Курлов</h2>
+        <p style="font-size: 18px; color: #666; margin-top: 10px;">
+            Веб-разработчик | Студент | Начинающий программист
+        </p>
+        
+        <div class="change-surname-section">
+            <h3 style="font-size: 20px; color: #333; margin-bottom: 15px;">Изменить фамилию:</h3>
+            <input type="text" class="input-field" id="newSurnameInput" placeholder="Введите новую фамилию">
+            <br>
+            <button class="btn btn-primary" onclick="changeSurname()">Изменить фамилию</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    
+    // ===== ЗАДАНИЕ 1: Наибольшее из двух чисел =====
+    
+    function findMax() {
+        const num1 = parseFloat(document.getElementById('num1').value);
+        const num2 = parseFloat(document.getElementById('num2').value);
+        const resultBox = document.getElementById('result1');
+        
+        if (isNaN(num1) || isNaN(num2)) {
+            resultBox.className = 'result-box show error';
+            resultBox.textContent = 'Пожалуйста, введите оба числа!';
+            return;
+        }
+        
+        const max = Math.max(num1, num2);
+        let message = '';
+        
+        if (num1 === num2) {
+            message = `Числа равны: ${num1}`;
+        } else {
+            message = `Наибольшее число: ${max}`;
+        }
+        
+        resultBox.className = 'result-box show success';
+        resultBox.textContent = message;
+    }
+
+    // ===== ЗАДАНИЕ 2: Переменные admin и name =====
+    
+    let admin = '';
+    let name = '';
+    
+    function copyToAdmin() {
+        const nameInput = document.getElementById('nameInput');
+        const resultBox = document.getElementById('result2');
+        
+        name = nameInput.value.trim();
+        
+        if (name === '') {
+            resultBox.className = 'result-box show error';
+            resultBox.textContent = 'Пожалуйста, введите имя!';
+            nameInput.focus();
+            return;
+        }
+        
+        // Копируем значение из name в admin
+        admin = name;
+        
+        resultBox.className = 'result-box show success';
+        resultBox.innerHTML = `Admin: <strong>${admin}</strong>`;
+        
+        // Очищаем поле ввода
+        nameInput.value = '';
+    }
+
+    // ===== ЗАДАНИЕ 3: Возраст с подтверждением =====
+    
+    function askAge() {
+        const resultBox = document.getElementById('result3');
+        
+        while (true) {
+            const age = prompt('Пожалуйста, введите ваш возраст:');
+            
+            // Если нажали Отмена
+            if (age === null) {
+                resultBox.className = 'result-box show info';
+                resultBox.textContent = 'Ввод возраста отменён. Попробуйте ещё раз!';
+                continue;
+            }
+            
+            // Если ничего не ввели
+            if (age === '' || age.trim() === '') {
+                alert('Пожалуйста, введите возраст!');
+                continue;
+            }
+            
+            const ageNum = parseInt(age);
+            
+            // Проверяем, что введено число
+            if (isNaN(ageNum) || ageNum <= 0 || ageNum > 150) {
+                alert('Пожалуйста, введите корректный возраст (1-150)!');
+                continue;
+            }
+            
+            // Подтверждение
+            const confirmed = confirm(`Ваш возраст ${ageNum} лет?`);
+            
+            if (confirmed) {
+                resultBox.className = 'result-box show success';
+                resultBox.innerHTML = `Ваш возраст: <strong>${ageNum}</strong> лет<br>`;
+                break;
+            }
+        }
+    }
+
+    
+
+
+// ===== ЗАДАНИЕ 4: Функции резюме =====
+    
+    function changeSurname() {
+        const input = document.getElementById('newSurnameInput');
+        const surnameElement = document.getElementById('userSurname');
+        const newName = input.value.trim();
+        
+        if (newName === '') {
+            alert('Пожалуйста, введите фамилию!');
+            input.focus();
+            return;
+        }
+        
+        surnameElement.textContent = newName;
+        input.value = '';
+    }
+</script>
+
+</body>
+</html>

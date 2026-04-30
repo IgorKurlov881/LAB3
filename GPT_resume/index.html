@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мое резюме | Игорь Курлов</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <h1>Игорь Курлов</h1>
+            <p class="subtitle">Frontend-разработчик</p>
+            <div class="header-buttons">
+                <a href="#" class="btn btn-download" download>Скачать резюме</a>
+                <button class="btn btn-contact" id="contactBtn">Связаться со мной</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main -->
+    <main>
+        <!-- Краткая информация -->
+        <section class="section" id="about">
+            <div class="container">
+                <h2 class="section-title">Обо мне</h2>
+                <p>Я Junior Frontend-разработчик с опытом создания адаптивных веб-приложений. Умею работать с HTML, CSS, JavaScript и фреймворками. Люблю решать сложные задачи и учиться новому.</p>
+            </div>
+        </section>
+
+        <!-- Опыт работы -->
+        <section class="section" id="experience">
+            <div class="container">
+                <h2 class="section-title">Опыт работы</h2>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-date">2023 — настоящее время</div>
+                        <h3>Frontend-разработчик</h3>
+                        <p><strong>Компания "Веб-Студия"</strong></p>
+                        <p>Разработка и поддержка веб-сайтов, работа с макетами, верстка адаптивных страниц.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-date">2022 — 2023</div>
+                        <h3>Стажёр-разработчик</h3>
+                        <p><strong>Компания "IT-Старт"</strong></p>
+                        <p>Участие в учебных проектах, изучение JavaScript и React.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Образование -->
+        <section class="section" id="education">
+            <div class="container">
+                <h2 class="section-title">Образование</h2>
+                <div class="education-item">
+                    <h3>Московский Государственный Университет</h3>
+                    <p><strong>Факультет: Прикладная математика и информатика</strong></p>
+                    <p>2018 — 2022</p>
+                </div>
+                <div class="education-item">
+                    <h3>Курс "Frontend-разработчик" на Coursera</h3>
+                    <p>2022</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Навыки -->
+        <section class="section" id="skills">
+            <div class="container">
+                <h2 class="section-title">Навыки</h2>
+                <div class="skills-grid">
+                    <div class="skill">HTML5</div>
+                    <div class="skill">CSS3</div>
+                    <div class="skill">JavaScript</div>
+                    <div class="skill">React</div>
+                    <div class="skill">Git</div>
+                    <div class="skill">Адаптивная верстка</div>
+                    <div class="skill">Командная работа</div>
+                    <div class="skill">Английский (B2)</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Контакты -->
+        <section class="section" id="contact">
+            <div class="container">
+                <h2 class="section-title">Связаться со мной</h2>
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Имя</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Сообщение</label>
+                        <textarea id="message" name="message" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-submit">Отправить</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Иван Иванов. Все права защищены.</p>
+            <div class="social-links">
+                <a href="#" target="_blank"><i class="fab fa-github"></i></a>
+                <a href="#" target="_blank"><i class="fab fa-linkedin"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
